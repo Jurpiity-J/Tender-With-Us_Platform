@@ -84,3 +84,7 @@ Owner installed the tested removal of public clean-document access and authentic
 ## 1 December 2026 — Scanner RPC authorization checkpoint
 
 Owner revoked anon/authenticated execution of the scan-result SECURITY DEFINER RPC and preserved service_role execution. Original function checksum and one clean document retained. See [scanner authorization](docs/SCANNER_AUTHORIZATION.md). This is a permission-only fix; scanner endpoint authorization, actual scanner regression, metadata writes, audit authenticity, evidence lifecycle and concurrency remain outstanding. No payment release or production merge.
+
+## 1 December 2026 — Document metadata integrity checkpoint
+
+Owner installed tested restricted column INSERT permissions, revoked direct client UPDATE, added unique storage reference index and restrictive awarded-bidder milestone evidence INSERT policy. Nine rollback-only and nine permanent checks passed; existing clean document preserved and scanner UPDATE permission retained. See [document metadata integrity](docs/DOCUMENT_METADATA_INTEGRITY.md). Other document purposes require separate authorization; storage-object validation, DELETE/TRUNCATE grants, admin review, audit authenticity, scanner operation and evidence lifecycle remain outstanding. No production merge or payment release.
