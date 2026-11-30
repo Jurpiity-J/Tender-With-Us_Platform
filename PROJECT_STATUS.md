@@ -88,3 +88,7 @@ Owner revoked anon/authenticated execution of the scan-result SECURITY DEFINER R
 ## 1 December 2026 — Document metadata integrity checkpoint
 
 Owner installed tested restricted column INSERT permissions, revoked direct client UPDATE, added unique storage reference index and restrictive awarded-bidder milestone evidence INSERT policy. Nine rollback-only and nine permanent checks passed; existing clean document preserved and scanner UPDATE permission retained. See [document metadata integrity](docs/DOCUMENT_METADATA_INTEGRITY.md). Other document purposes require separate authorization; storage-object validation, DELETE/TRUNCATE grants, admin review, audit authenticity, scanner operation and evidence lifecycle remain outstanding. No production merge or payment release.
+
+## 1 December 2026 — Document administration authorization checkpoint
+
+Owner installed the tested admin review RPC hardening: explicit NULL status validation, quarantine reason requirement, row lock, approval metadata consistency, empty search_path and restricted execution. Eight rollback-only checks and permanent checksum/permission verification passed; one clean document retained. See [document administration](docs/DOCUMENT_ADMINISTRATION_AUTHORIZATION.md). Scanner concurrency and direct scanner writes, audit authenticity, evidence lifecycle and payment release remain outstanding. No production merge or payment release.
