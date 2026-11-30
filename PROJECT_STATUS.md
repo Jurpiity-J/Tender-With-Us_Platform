@@ -108,3 +108,7 @@ Owner verified all ten public application tables have RLS enabled and neither an
 ## 1 December 2026 — Milestone trigger dependency correction
 
 Owner corrected the milestone amount validation trigger's unqualified table references after the evidence submission dry run exposed an empty-search-path dependency. Rollback-only valid update and excessive allocation rejection passed; installed checksum 3bfcc6105f95995c5b5781202579be98, SECURITY INVOKER retained, one enabled trigger, six milestones, five transactions and 46 audit records. See [milestone trigger correction](docs/MILESTONE_TRIGGER_SEARCH_PATH.md). Evidence submission tests must be rerun. Allocation concurrency, RLS visibility, positive amount validation, migration ordering/replay remain outstanding. No production merge or payment release.
+
+## 1 December 2026 — Evidence submission authorization checkpoint
+
+Owner verified eleven rollback-only submission checks and permanent installation checksum 152b2a4ceec5587bad887478928bfc84, restricted anonymous execution and empty search_path. Baseline retained six milestones, five transactions, 46 audit and 27 news events. See [evidence submission authorization](docs/EVIDENCE_SUBMISSION_AUTHORIZATION.md). Sponsor review, evidence attachment integrity, direct tender state transitions, financial concurrency and migration ordering/replay remain outstanding. No production merge or payment release.
