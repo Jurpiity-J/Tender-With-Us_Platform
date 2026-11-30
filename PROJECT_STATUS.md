@@ -76,3 +76,7 @@ Owner verified all eight inspected tables have RLS enabled and installed the tes
 ## 1 December 2026 — Payment amount and uniqueness checkpoint
 
 Owner installed and verified the tested release-time positive/matching amount guards and partial unique index for non-reversed payments. Duplicate insertion and invalid amount calls rejected in rollback-only tests. Demo R12,000 payment remains pending and milestone verified. See [payment integrity](docs/PAYMENT_INTEGRITY.md). Migration replay, evidence lifecycle authorization, nullability review, concurrency and successful release testing remain pending. No production merge or payment release.
+
+## 1 December 2026 — Document confidentiality checkpoint
+
+Owner installed the tested removal of public clean-document access and authenticated storage SELECT policy based on metadata RLS. Five role visibility tests passed in rollback-only simulation; one existing clean document preserved. See [document confidentiality](docs/DOCUMENT_CONFIDENTIALITY.md). Metadata write integrity, purpose-specific access, scanner and browser downloads, audit authenticity, evidence lifecycle and concurrency remain outstanding. No payment release or production merge.
