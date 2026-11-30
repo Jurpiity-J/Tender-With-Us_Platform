@@ -72,3 +72,7 @@ PR #14 manual regression and public API cross-role checks passed per owner; exac
 ## 1 December 2026 — Registration authorization checkpoint
 
 Owner verified all eight inspected tables have RLS enabled and installed the tested one-time registration RPC and direct profile write restrictions. Sponsor, bidder and public-user SQL-role regression checks passed; seven original profiles retained, no test fixtures remaining. See [registration authorization](docs/REGISTRATION_AUTHORIZATION.md). Browser signup/email confirmation, simultaneous registration, broader company authorization and migration replay remain unverified. Proceed to payment amount and concurrency integrity; no payment released or production merge.
+
+## 1 December 2026 — Payment amount and uniqueness checkpoint
+
+Owner installed and verified the tested release-time positive/matching amount guards and partial unique index for non-reversed payments. Duplicate insertion and invalid amount calls rejected in rollback-only tests. Demo R12,000 payment remains pending and milestone verified. See [payment integrity](docs/PAYMENT_INTEGRITY.md). Migration replay, evidence lifecycle authorization, nullability review, concurrency and successful release testing remain pending. No production merge or payment release.
