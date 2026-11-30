@@ -92,3 +92,7 @@ Owner installed tested restricted column INSERT permissions, revoked direct clie
 ## 1 December 2026 — Document administration authorization checkpoint
 
 Owner installed the tested admin review RPC hardening: explicit NULL status validation, quarantine reason requirement, row lock, approval metadata consistency, empty search_path and restricted execution. Eight rollback-only checks and permanent checksum/permission verification passed; one clean document retained. See [document administration](docs/DOCUMENT_ADMINISTRATION_AUTHORIZATION.md). Scanner concurrency and direct scanner writes, audit authenticity, evidence lifecycle and payment release remain outstanding. No production merge or payment release.
+
+## 1 December 2026 — Scanner status-transition checkpoint
+
+Owner verified installed scanner RPC locks pending document rows and skips finalized records, with matching checksum, service-only execution and one existing clean document retained. Draft Edge Function source handles skipped results and guards all direct metadata updates with pending status and observed attempt/analysis state. See [scanner status transitions](docs/SCANNER_STATUS_TRANSITIONS.md). Edge Function not deployed or runtime-tested; concurrent sessions, worker leases, RPC analysis ID checks, external scanner privacy and migration replay remain outstanding. No production merge or payment release.
