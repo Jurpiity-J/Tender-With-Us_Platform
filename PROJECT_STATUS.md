@@ -80,3 +80,7 @@ Owner installed and verified the tested release-time positive/matching amount gu
 ## 1 December 2026 — Document confidentiality checkpoint
 
 Owner installed the tested removal of public clean-document access and authenticated storage SELECT policy based on metadata RLS. Five role visibility tests passed in rollback-only simulation; one existing clean document preserved. See [document confidentiality](docs/DOCUMENT_CONFIDENTIALITY.md). Metadata write integrity, purpose-specific access, scanner and browser downloads, audit authenticity, evidence lifecycle and concurrency remain outstanding. No payment release or production merge.
+
+## 1 December 2026 — Scanner RPC authorization checkpoint
+
+Owner revoked anon/authenticated execution of the scan-result SECURITY DEFINER RPC and preserved service_role execution. Original function checksum and one clean document retained. See [scanner authorization](docs/SCANNER_AUTHORIZATION.md). This is a permission-only fix; scanner endpoint authorization, actual scanner regression, metadata writes, audit authenticity, evidence lifecycle and concurrency remain outstanding. No payment release or production merge.
