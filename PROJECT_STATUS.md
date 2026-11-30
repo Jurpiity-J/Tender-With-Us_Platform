@@ -96,3 +96,7 @@ Owner installed the tested admin review RPC hardening: explicit NULL status vali
 ## 1 December 2026 — Scanner status-transition checkpoint
 
 Owner verified installed scanner RPC locks pending document rows and skips finalized records, with matching checksum, service-only execution and one existing clean document retained. Draft Edge Function source handles skipped results and guards all direct metadata updates with pending status and observed attempt/analysis state. See [scanner status transitions](docs/SCANNER_STATUS_TRANSITIONS.md). Edge Function not deployed or runtime-tested; concurrent sessions, worker leases, RPC analysis ID checks, external scanner privacy and migration replay remain outstanding. No production merge or payment release.
+
+## 1 December 2026 — Audit permission and reserved event checkpoint
+
+Owner installed verified destructive audit permission restrictions and restrictive direct application event allowlist. Six compatible action/table pairs accepted, nine reserved pairs rejected, actor impersonation and invalid pairing denied; six temporary test rows rolled back. Final counts 46 existing audit events, zero test events, two historical payment release events. See [audit event integrity](docs/AUDIT_EVENT_INTEGRITY.md). Six client-asserted event types remain forgeable and require atomic trusted generation; historical authenticity, trusted RPC review, migration replay and evidence/payment lifecycle remain outstanding. No production merge or payment release.
