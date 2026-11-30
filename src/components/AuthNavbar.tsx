@@ -29,12 +29,12 @@ export default async function AuthNavbar() {
       <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-4">
         <Link href="/" className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-sm font-bold text-white">
-            TP
+            TW
           </div>
 
           <div>
             <p className="text-sm font-bold text-slate-950">
-              Tender Platform
+              Tender With Us
             </p>
             <p className="text-xs text-slate-500">
               Public accountability system

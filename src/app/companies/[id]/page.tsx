@@ -1,3 +1,4 @@
+import { formatDisplayLabel } from '@/lib/format-display-label'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import type { PublicCompanyAccountability } from '@/lib/types/accountability'
@@ -101,7 +102,7 @@ export default async function CompanyPage({ params }: CompanyPageProps) {
               </h1>
 
               <p className="mt-2 text-slate-600">
-                Verification status: {company.status}
+                Verification status: {formatDisplayLabel(company.status)}
               </p>
 
               {company.registration_number && (
@@ -192,7 +193,7 @@ export default async function CompanyPage({ params }: CompanyPageProps) {
                     className="block rounded-2xl border border-slate-200 bg-slate-50 p-6 hover:bg-white hover:shadow-sm"
                   >
                     <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
-                      {tender.status} • {tender.region}
+                      {formatDisplayLabel(tender.status)} • {tender.region}
                     </p>
 
                     <h3 className="mt-2 text-xl font-bold text-slate-950">
@@ -249,7 +250,7 @@ export default async function CompanyPage({ params }: CompanyPageProps) {
                   className="rounded-2xl border border-amber-200 bg-amber-50 p-5"
                 >
                   <p className="text-xs font-semibold uppercase tracking-wide text-amber-800">
-                    {flag.severity} • {flag.flag_type ?? 'general_flag'}
+                    {formatDisplayLabel(flag.severity)} • {formatDisplayLabel(flag.flag_type ?? 'general_flag')}
                   </p>
 
                   <p className="mt-2 leading-7 text-amber-950">

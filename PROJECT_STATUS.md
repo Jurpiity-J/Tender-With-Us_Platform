@@ -1,6 +1,6 @@
 # Tender-With-Us — Project Status
 
-Last updated: 19 November 2026
+Last updated: 30 November 2026
 
 ## State
 
@@ -60,3 +60,7 @@ These results do not prove live Supabase role security, scanner behavior or
 end-to-end tender workflows. Those remain release blockers.
 
 Update this file after each engineering checkpoint; record only checks actually executed.
+
+## 30 November 2026 — PR #14 acceptance checkpoint
+
+See [Help Centre and public API acceptance](docs/HELP_API_ACCEPTANCE.md) for the owner's manual preview testing evidence. The previous preview passed the tracked functional checks; this does not establish database-level authorization. UI refinements are on the existing draft branch; fresh CI and browser regression checks remain required. Payment-release testing remains paused. No production merge or database changes were performed in this checkpoint.

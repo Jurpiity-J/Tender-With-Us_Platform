@@ -30,10 +30,20 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-a {
-  color: inherit;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
+/* Keep link defaults below Tailwind utilities so button links retain their text colours. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #b45309;
+    outline-offset: 3px;
+  }
 }
 
 input,
@@ -70,4 +80,10 @@ a:active {
 ::selection {
   background: #fde68a;
   color: #0f172a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  a, button { transition: none; }
+  a:active, button:active { transform: none; }
 }

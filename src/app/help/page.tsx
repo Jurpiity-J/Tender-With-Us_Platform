@@ -97,7 +97,7 @@ const faqs = [
 
 export default function HelpCentre() {
   return (
-    <main className="min-h-screen px-5 py-10 sm:px-6 sm:py-14">
+    <main className="min-h-screen px-4 pt-8 pb-28 sm:px-6 sm:pt-12">
       <div className="mx-auto max-w-6xl">
         <Link href="/" className="text-sm font-medium text-slate-600 underline">
           Back to home
@@ -138,7 +138,7 @@ export default function HelpCentre() {
             <article
               key={guide.id}
               id={guide.id}
-              className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+              className="scroll-mt-40 sm:scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
             >
               <p className="text-xs font-bold uppercase tracking-widest text-amber-700">
                 {guide.label}
@@ -191,7 +191,7 @@ export default function HelpCentre() {
             requests only, returns a maximum of 20 tenders per request and never
             includes private bids, documents or profile information.
           </p>
-          <code className="mt-4 block overflow-x-auto rounded-xl bg-slate-900 p-4 text-sm text-white">
+          <code className="mt-4 block wrap-anywhere rounded-xl bg-slate-900 p-4 text-sm text-white">
             GET /api/public/tenders?status=published&amp;limit=5
           </code>
           <a

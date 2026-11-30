@@ -1,3 +1,4 @@
+import { formatDisplayLabel } from '@/lib/format-display-label'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import type { PublicTenderSearchResult } from '@/lib/types/accountability'
@@ -249,7 +250,7 @@ export default async function PublicTendersPage({
                     <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                       <div className="max-w-3xl">
                         <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
-                          {tender.status} • {tender.category ?? 'General'} •{' '}
+                          {formatDisplayLabel(tender.status)} • {tender.category ?? 'General'} •{' '}
                           {tender.region ?? 'No region'}
                         </p>
 

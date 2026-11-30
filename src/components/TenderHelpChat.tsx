@@ -40,7 +40,7 @@ export default function TenderHelpChat() {
 
   useEffect(() => {
     if (isOpen) {
-      feedEnd.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      feedEnd.current?.scrollIntoView({ block: 'nearest' })
     }
   }, [isOpen, messages])
 
@@ -114,17 +114,17 @@ export default function TenderHelpChat() {
   }
 
   return (
-    <div className="fixed bottom-5 right-4 z-[60] flex flex-col items-end gap-3 sm:right-6">
+    <div className="fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-2 sm:bottom-5 sm:right-6">
       {isOpen && (
         <section
           id="tender-help-panel"
           aria-label="Tender Guide chat"
-          className="flex h-[min(72vh,560px)] w-[min(calc(100vw-2rem),390px)] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl"
+          className="flex h-[min(calc(100dvh-6rem),600px)] w-[min(calc(100vw-2rem),420px)] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl"
         >
-          <header className="flex items-center justify-between bg-slate-950 px-5 py-4 text-white">
+          <header className="flex shrink-0 items-center justify-between gap-2 bg-slate-950 px-4 py-3 text-white">
             <div>
               <p className="font-bold">Tender Guide</p>
-              <p className="text-xs text-slate-300">Free guided help · no AI key required</p>
+              <p className="text-xs text-slate-300">Free help for using the platform</p>
             </div>
             <button
               type="button"
@@ -140,7 +140,7 @@ export default function TenderHelpChat() {
             role="log"
             aria-live="polite"
             aria-relevant="additions"
-            className="flex-1 space-y-4 overflow-y-auto bg-slate-50 px-4 py-5"
+            className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-slate-50 px-3 py-4"
           >
             {messages.map((message) => (
               <div
@@ -148,7 +148,7 @@ export default function TenderHelpChat() {
                 className={`flex ${message.author === 'visitor' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[95%] rounded-2xl px-4 py-3 text-sm leading-6 ${
+                  className={`min-w-0 max-w-[95%] wrap-anywhere rounded-2xl px-3 py-3 text-sm leading-6 ${
                     message.author === 'visitor'
                       ? 'rounded-br-sm bg-slate-900 text-white'
                       : 'rounded-bl-sm border border-slate-200 bg-white text-slate-800'
@@ -193,20 +193,23 @@ export default function TenderHelpChat() {
             <div ref={feedEnd} />
           </div>
 
-          <div className="border-t border-slate-200 bg-white p-4">
-            <div className="mb-3 flex gap-2 overflow-x-auto pb-1">
+          <div className="shrink-0 border-t border-slate-200 bg-white p-3">
+            <details className="group mb-3" open>
+              <summary className="mb-2 cursor-pointer text-xs font-semibold text-slate-600">Suggested questions</summary>
+              <div className="grid max-h-28 grid-cols-2 gap-2 overflow-y-auto overscroll-contain p-0.5">
               {HELP_SUGGESTIONS.map((suggestion) => (
                 <button
                   key={suggestion}
                   type="button"
                   onClick={() => void ask(suggestion)}
                   disabled={loading}
-                  className="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-amber-300 hover:bg-amber-50 disabled:opacity-50"
+                  className="min-w-0 wrap-anywhere rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-left text-xs font-medium leading-4 text-slate-700 hover:border-amber-400 hover:bg-amber-50 disabled:opacity-50"
                 >
                   {suggestion}
                 </button>
               ))}
-            </div>
+              </div>
+            </details>
             <form onSubmit={handleSubmit} className="flex gap-2">
               <label htmlFor="tender-help-question" className="sr-only">
                 Ask the Tender Guide a question
@@ -246,7 +249,7 @@ export default function TenderHelpChat() {
         type="button"
         onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
-        aria-controls="tender-help-panel"
+        aria-controls={isOpen ? 'tender-help-panel' : undefined}
         className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3.5 text-sm font-bold text-white shadow-lg ring-2 ring-white hover:bg-slate-800"
       >
         {isOpen ? <X size={19} aria-hidden="true" /> : <MessageCircle size={19} aria-hidden="true" />}
