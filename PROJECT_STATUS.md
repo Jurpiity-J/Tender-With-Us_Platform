@@ -68,3 +68,7 @@ See [Help Centre and public API acceptance](docs/HELP_API_ACCEPTANCE.md) for the
 ## 1 December 2026 — Tender completion authorization checkpoint
 
 PR #14 manual regression and public API cross-role checks passed per owner; exact preview CI and Vercel succeeded. Payment testing resumed for read-only inspection. Owner installed a targeted completion authorization guard after seven rollback-only behaviour cases passed. See [completion authorization checkpoint](docs/TENDER_COMPLETION_AUTHORIZATION.md). The new migration records the demo fix; replay not independently tested. Company membership/RLS enablement, amount integrity, concurrency and controlled payment release remain pending. No production merge or payment release.
+
+## 1 December 2026 — Registration authorization checkpoint
+
+Owner verified all eight inspected tables have RLS enabled and installed the tested one-time registration RPC and direct profile write restrictions. Sponsor, bidder and public-user SQL-role regression checks passed; seven original profiles retained, no test fixtures remaining. See [registration authorization](docs/REGISTRATION_AUTHORIZATION.md). Browser signup/email confirmation, simultaneous registration, broader company authorization and migration replay remain unverified. Proceed to payment amount and concurrency integrity; no payment released or production merge.
