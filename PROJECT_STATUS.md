@@ -1,6 +1,6 @@
 # Tender-With-Us — Project Status
 
-Last updated: 30 November 2026
+Last updated: 1 December 2026
 
 ## State
 
@@ -64,3 +64,7 @@ Update this file after each engineering checkpoint; record only checks actually 
 ## 30 November 2026 — PR #14 acceptance checkpoint
 
 See [Help Centre and public API acceptance](docs/HELP_API_ACCEPTANCE.md) for the owner's manual preview testing evidence. The previous preview passed the tracked functional checks; this does not establish database-level authorization. UI refinements are on the existing draft branch; fresh CI and browser regression checks remain required. Payment-release testing remains paused. No production merge or database changes were performed in this checkpoint.
+
+## 1 December 2026 — Tender completion authorization checkpoint
+
+PR #14 manual regression and public API cross-role checks passed per owner; exact preview CI and Vercel succeeded. Payment testing resumed for read-only inspection. Owner installed a targeted completion authorization guard after seven rollback-only behaviour cases passed. See [completion authorization checkpoint](docs/TENDER_COMPLETION_AUTHORIZATION.md). The new migration records the demo fix; replay not independently tested. Company membership/RLS enablement, amount integrity, concurrency and controlled payment release remain pending. No production merge or payment release.
