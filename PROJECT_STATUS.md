@@ -104,3 +104,7 @@ Owner installed verified destructive audit permission restrictions and restricti
 ## 1 December 2026 — Platform-wide client TRUNCATE protection
 
 Owner verified all ten public application tables have RLS enabled and neither anon nor authenticated has TRUNCATE permission. Nine previously exposed tables now protected in addition to audit_log. Post-install baseline 115 records across ten tables. See [platform-wide TRUNCATE protection](docs/PLATFORM_TRUNCATE_PROTECTION.md). Other direct write permissions, default privileges, evidence lifecycle, concurrency and migration replay remain outstanding. No actual TRUNCATE, production merge or payment release.
+
+## 1 December 2026 — Milestone trigger dependency correction
+
+Owner corrected the milestone amount validation trigger's unqualified table references after the evidence submission dry run exposed an empty-search-path dependency. Rollback-only valid update and excessive allocation rejection passed; installed checksum 3bfcc6105f95995c5b5781202579be98, SECURITY INVOKER retained, one enabled trigger, six milestones, five transactions and 46 audit records. See [milestone trigger correction](docs/MILESTONE_TRIGGER_SEARCH_PATH.md). Evidence submission tests must be rerun. Allocation concurrency, RLS visibility, positive amount validation, migration ordering/replay remain outstanding. No production merge or payment release.
