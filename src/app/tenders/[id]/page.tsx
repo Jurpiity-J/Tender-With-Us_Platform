@@ -1,3 +1,4 @@
+import { formatDisplayLabel } from '@/lib/format-display-label'
 import Link from 'next/link'
 import { submitBidAction } from '@/app/tenders/actions'
 import { createClient } from '@/lib/supabase/server'
@@ -128,7 +129,7 @@ export default async function TenderDetailPage({
 
         <section className="mt-4 rounded-3xl border border-slate-200 bg-white p-8 shadow-md">
           <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
-            {tender.status} • {tender.category ?? 'General'} • {tender.region}
+            {formatDisplayLabel(tender.status)} • {tender.category ?? 'General'} • {tender.region}
           </p>
 
           <h1 className="mt-3 text-3xl font-bold text-slate-950">
@@ -324,7 +325,7 @@ export default async function TenderDetailPage({
                   <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                        Milestone {milestone.sequence_number} • {milestone.status}
+                        Milestone {milestone.sequence_number} • {formatDisplayLabel(milestone.status)}
                       </p>
 
                       <h3 className="mt-2 text-xl font-bold text-slate-950">
@@ -432,7 +433,7 @@ export default async function TenderDetailPage({
                   className="rounded-xl border border-amber-200 bg-amber-50 p-5"
                 >
                   <p className="text-xs font-semibold uppercase tracking-wide text-amber-800">
-                    {flag.severity} • {flag.flag_type ?? 'general_flag'}
+                    {formatDisplayLabel(flag.severity)} • {formatDisplayLabel(flag.flag_type ?? 'general_flag')}
                   </p>
 
                   <p className="mt-2 leading-7 text-amber-950">

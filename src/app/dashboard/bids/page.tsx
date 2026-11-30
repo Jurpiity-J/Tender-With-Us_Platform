@@ -1,3 +1,4 @@
+import { formatDisplayLabel } from '@/lib/format-display-label'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
@@ -92,7 +93,7 @@ export default async function MyBidsPage() {
                   <div className="flex items-start justify-between gap-6">
                     <div>
                       <p className="text-xs uppercase tracking-wide text-gray-500">
-                        Bid status: {bid.status}
+                        Bid status: {formatDisplayLabel(bid.status)}
                       </p>
 
                       <h2 className="mt-1 text-xl font-semibold">

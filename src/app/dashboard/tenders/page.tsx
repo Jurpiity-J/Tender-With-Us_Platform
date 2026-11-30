@@ -1,3 +1,4 @@
+import { formatDisplayLabel } from '@/lib/format-display-label'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { publishTenderAction } from '@/app/tenders/actions'
@@ -120,7 +121,7 @@ export default async function DashboardTendersPage({
                 <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
-                      {tender.status}
+                      {formatDisplayLabel(tender.status)}
                     </p>
 
                     <h2 className="mt-2 text-2xl font-bold text-slate-950">

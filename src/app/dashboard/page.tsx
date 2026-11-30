@@ -1,3 +1,4 @@
+import { formatDisplayLabel } from '@/lib/format-display-label'
 import { redirect } from 'next/navigation'
 import { logoutAction } from '@/app/auth/actions'
 import { runAccountabilityScanAction } from '@/app/tenders/actions'
@@ -106,7 +107,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               </h1>
 
               <p className="mt-2 text-gray-600">
-                Role: <span className="font-medium">{profile.role}</span>
+                Role: <span className="font-medium">{formatDisplayLabel(profile.role)}</span>
               </p>
             </div>
 
@@ -125,7 +126,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                 <>
                   <p className="mt-2 text-gray-700">{company.name}</p>
                   <p className="mt-1 text-sm text-gray-500">
-                    Verification status: {company.status}
+                    Verification status: {formatDisplayLabel(company.status)}
                   </p>
                 </>
               ) : (

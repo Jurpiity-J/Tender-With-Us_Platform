@@ -1,3 +1,4 @@
+import { formatDisplayLabel } from '@/lib/format-display-label'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 
@@ -37,7 +38,7 @@ export default async function Home() {
   if (error) {
     return (
       <main className="min-h-screen p-8">
-        <h1 className="text-3xl font-bold">Tender Platform</h1>
+        <h1 className="text-3xl font-bold">Tender With Us</h1>
 
         <p className="mt-4 text-red-500">
           Supabase error: {error.message}
@@ -106,7 +107,7 @@ export default async function Home() {
                     className="block rounded-2xl border border-slate-200 bg-slate-50 p-5 hover:bg-white hover:shadow-sm"
                   >
                     <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      {tender.status} • {tender.region ?? 'No region'}
+                      {formatDisplayLabel(tender.status)} • {tender.region ?? 'No region'}
                     </p>
 
                     <h3 className="mt-2 font-bold text-slate-950">
@@ -144,7 +145,7 @@ export default async function Home() {
                     className="rounded-2xl border border-slate-200 bg-slate-50 p-5"
                   >
                     <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
-                      {item.event_type}
+                      {formatDisplayLabel(item.event_type)}
                     </p>
 
                     <h3 className="mt-2 font-bold text-slate-950">
@@ -196,7 +197,7 @@ export default async function Home() {
                     className="block rounded-2xl border border-amber-200 bg-amber-50 p-5 hover:bg-amber-100"
                   >
                     <p className="text-xs font-semibold uppercase tracking-wide text-amber-800">
-                      {flag.severity} • {flag.flag_type ?? 'general_flag'}
+                      {formatDisplayLabel(flag.severity)} • {formatDisplayLabel(flag.flag_type ?? 'general_flag')}
                     </p>
 
                     <h3 className="mt-2 font-bold text-amber-950">

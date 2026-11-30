@@ -1,3 +1,4 @@
+import { formatDisplayLabel } from '@/lib/format-display-label'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
@@ -104,7 +105,7 @@ export default async function BidderProjectsPage() {
                     className="block rounded-2xl border border-slate-200 bg-slate-50 p-6 hover:bg-white hover:shadow-sm"
                   >
                     <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
-                      {tender.status} • {tender.region}
+                      {formatDisplayLabel(tender.status)} • {tender.region}
                     </p>
 
                     <h2 className="mt-2 text-xl font-bold text-slate-950">
