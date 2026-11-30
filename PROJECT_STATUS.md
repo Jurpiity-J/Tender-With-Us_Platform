@@ -112,3 +112,7 @@ Owner corrected the milestone amount validation trigger's unqualified table refe
 ## 1 December 2026 — Evidence submission authorization checkpoint
 
 Owner verified eleven rollback-only submission checks and permanent installation checksum 152b2a4ceec5587bad887478928bfc84, restricted anonymous execution and empty search_path. Baseline retained six milestones, five transactions, 46 audit and 27 news events. See [evidence submission authorization](docs/EVIDENCE_SUBMISSION_AUTHORIZATION.md). Sponsor review, evidence attachment integrity, direct tender state transitions, financial concurrency and migration ordering/replay remain outstanding. No production merge or payment release.
+
+## 1 December 2026 — Evidence review authorization checkpoint
+
+Owner installed tested review RPC guards, checksum f9ac90e34e0f540d945f9a44d3f37858, anon denied, authenticated retained, empty search_path. Rollback-only sponsor review and pending payment creation verified amount, sponsor, payee, approving actor, single transaction and audit/news events; baseline restored and permanent installation preserved six milestones, five transactions, 46 audit and 27 news events. See [evidence review authorization](docs/EVIDENCE_REVIEW_AUTHORIZATION.md). Additional negative cases, direct tender writes, allocation, evidence attachment, concurrent financial operations and migration ordering/replay remain outstanding. No production merge or payment release.
