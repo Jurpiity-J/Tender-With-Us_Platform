@@ -100,3 +100,7 @@ Owner verified installed scanner RPC locks pending document rows and skips final
 ## 1 December 2026 — Audit permission and reserved event checkpoint
 
 Owner installed verified destructive audit permission restrictions and restrictive direct application event allowlist. Six compatible action/table pairs accepted, nine reserved pairs rejected, actor impersonation and invalid pairing denied; six temporary test rows rolled back. Final counts 46 existing audit events, zero test events, two historical payment release events. See [audit event integrity](docs/AUDIT_EVENT_INTEGRITY.md). Six client-asserted event types remain forgeable and require atomic trusted generation; historical authenticity, trusted RPC review, migration replay and evidence/payment lifecycle remain outstanding. No production merge or payment release.
+
+## 1 December 2026 — Platform-wide client TRUNCATE protection
+
+Owner verified all ten public application tables have RLS enabled and neither anon nor authenticated has TRUNCATE permission. Nine previously exposed tables now protected in addition to audit_log. Post-install baseline 115 records across ten tables. See [platform-wide TRUNCATE protection](docs/PLATFORM_TRUNCATE_PROTECTION.md). Other direct write permissions, default privileges, evidence lifecycle, concurrency and migration replay remain outstanding. No actual TRUNCATE, production merge or payment release.
