@@ -741,60 +741,94 @@ export async function submitMilestoneEvidenceAction(
     redirectWithError('/dashboard/projects', 'You are not the awarded bidder for this project.')
   }
 
-  // Reject malformed files before the RPC changes milestone status. The
-  // remaining upload/database consistency gap needs an atomic DB workflow.
-  if (evidenceFile instanceof File && evidenceFile.size > 0) {
-    try {
-      await validateEvidenceUpload(evidenceFile)
-    } catch (validationError) {
+  if (process.env.MILESTONE_EVIDENCE_V2_ENABLED === 'true') {
+    let storagePath: string | null = null
+
+    // A selected empty file is invalid; an empty unnamed browser placeholder is not an attachment.
+    if (evidenceFile instanceof File && (evidenceFile.name || evidenceFile.size > 0)) {
+      try {
+        storagePath = await stageEvidenceFile(supabase, user.id, evidenceFile)
+      } catch (uploadError) {
+        redirectWithError(
+          `/dashboard/projects/${tenderId}`,
+          uploadError instanceof Error ? uploadError.message : 'Evidence upload failed. No milestone submission was attempted.'
+        )
+      }
+    }
+
+    const { data, error } = await supabase.rpc('submit_milestone_evidence_v2', {
+      p_milestone_id: milestoneId,
+      p_progress_summary: progressSummary,
+      p_evidence_url: evidenceUrl || null,
+      p_storage_path: storagePath,
+    })
+
+    // Never fall back to the legacy RPC or delete the staged file on an
+    // ambiguous response: the database transaction may already have committed.
+    if (error || data?.success !== true || data?.status !== 'submitted') {
       redirectWithError(
         `/dashboard/projects/${tenderId}`,
-        validationError instanceof Error ? validationError.message : 'Invalid evidence file.'
+        'Evidence submission could not be confirmed. Check the milestone status before retrying. ' +
+          (error?.message ?? '')
       )
     }
-  }
-
-  const { error } = await supabase.rpc('submit_milestone_evidence', {
-    p_milestone_id: milestoneId,
-    p_progress_summary: progressSummary,
-    p_evidence_url: evidenceUrl || null,
-  })
-
-  if (error) {
-    redirectWithError(`/dashboard/projects/${tenderId}`, error.message)
-  }
-
-  if (evidenceFile instanceof File && evidenceFile.size > 0) {
-    try {
-      await uploadFileToQuarantine({
-        supabase,
-        userId: user.id,
-        file: evidenceFile,
-        purpose: 'milestone_evidence',
-        tenderId,
-        milestoneId,
-      })
-    } catch (uploadError) {
-      redirectWithError(
-        `/dashboard/projects/${tenderId}`,
-        uploadError instanceof Error
-          ? uploadError.message
-          : 'Milestone was submitted, but the evidence file could not be uploaded.'
-      )
+  } else {
+    // Reject malformed files before the RPC changes milestone status. The
+    // remaining upload/database consistency gap needs an atomic DB workflow.
+    if (evidenceFile instanceof File && evidenceFile.size > 0) {
+      try {
+        await validateEvidenceUpload(evidenceFile)
+      } catch (validationError) {
+        redirectWithError(
+          `/dashboard/projects/${tenderId}`,
+          validationError instanceof Error ? validationError.message : 'Invalid evidence file.'
+        )
+      }
     }
-  }
 
-  await supabase.from('audit_log').insert({
-    actor_profile_id: user.id,
-    action: 'milestone_evidence_file_attached',
-    table_name: 'documents',
-    record_id: null,
-    new_data: {
-      tender_id: tenderId,
-      milestone_id: milestoneId,
-      has_file: evidenceFile instanceof File && evidenceFile.size > 0,
-    },
-  })
+    const { error } = await supabase.rpc('submit_milestone_evidence', {
+      p_milestone_id: milestoneId,
+      p_progress_summary: progressSummary,
+      p_evidence_url: evidenceUrl || null,
+    })
+
+    if (error) {
+      redirectWithError(`/dashboard/projects/${tenderId}`, error.message)
+    }
+
+    if (evidenceFile instanceof File && evidenceFile.size > 0) {
+      try {
+        await uploadFileToQuarantine({
+          supabase,
+          userId: user.id,
+          file: evidenceFile,
+          purpose: 'milestone_evidence',
+          tenderId,
+          milestoneId,
+        })
+      } catch (uploadError) {
+        redirectWithError(
+          `/dashboard/projects/${tenderId}`,
+          uploadError instanceof Error
+            ? uploadError.message
+            : 'Milestone was submitted, but the evidence file could not be uploaded.'
+        )
+      }
+    }
+
+    await supabase.from('audit_log').insert({
+      actor_profile_id: user.id,
+      action: 'milestone_evidence_file_attached',
+      table_name: 'documents',
+      record_id: null,
+      new_data: {
+        tender_id: tenderId,
+        milestone_id: milestoneId,
+        has_file: evidenceFile instanceof File && evidenceFile.size > 0,
+      },
+    })
+
+  }
 
   revalidatePath('/')
   revalidatePath('/dashboard/projects')
@@ -1099,6 +1133,31 @@ function cleanFileName(fileName: string) {
     .replace(/[^a-zA-Z0-9._-]/g, '_')
     .replace(/_+/g, '_')
     .slice(0, 120)
+}
+
+async function stageEvidenceFile(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  userId: string,
+  file: File
+): Promise<string> {
+  await validateEvidenceUpload(file)
+
+  // Preserve the validated extension even when a long filename is truncated.
+  const extensionIndex = file.name.lastIndexOf('.')
+  const extension = file.name.slice(extensionIndex).toLowerCase()
+  const stem = cleanFileName(file.name.slice(0, extensionIndex))
+    .slice(0, 120 - extension.length) || 'evidence'
+  const storagePath = `quarantine/${userId}/${randomUUID()}-${stem}${extension}`
+
+  const { error } = await supabase.storage
+    .from('tender-documents')
+    .upload(storagePath, file, { contentType: file.type, upsert: false })
+
+  if (error) {
+    throw new Error(error.message)
+  }
+
+  return storagePath
 }
 
 async function uploadFileToQuarantine({

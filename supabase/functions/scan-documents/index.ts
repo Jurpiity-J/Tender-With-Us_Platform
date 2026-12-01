@@ -55,7 +55,7 @@ async function markDocument({
   scanNote: string
   lastScanError?: string | null
 }) {
-  const { error } = await supabase.rpc('record_document_scan_result', {
+  const { data, error } = await supabase.rpc('record_document_scan_result', {
     p_document_id: documentId,
     p_scan_status: scanStatus,
     p_scan_provider: scanProvider,
@@ -67,6 +67,58 @@ async function markDocument({
 
   if (error) {
     throw new Error(error.message)
+  }
+
+  if (data?.skipped === true) {
+    return false
+  }
+
+  if (data?.success !== true) {
+    throw new Error('Scanner result was not accepted.')
+  }
+
+  return true
+}
+
+type PendingScanUpdate = {
+  scan_attempts: number
+  scan_note: string
+  last_scan_error: string | null
+  scan_provider?: string
+  scan_external_id?: string
+}
+
+// Compare-and-set the observed pending state. Never modify a finalized
+// document or overwrite another worker's more recent metadata.
+async function updatePendingDocument(
+  document: DocumentRow,
+  changes: PendingScanUpdate,
+): Promise<boolean> {
+  const query = supabase
+    .from('documents')
+    .update(changes)
+    .eq('id', document.id)
+    .eq('scan_status', 'pending_scan')
+    .eq('scan_attempts', document.scan_attempts)
+
+  const matchingAnalysis = document.scan_external_id === null
+    ? query.is('scan_external_id', null)
+    : query.eq('scan_external_id', document.scan_external_id)
+
+  const { data, error } = await matchingAnalysis.select('id').maybeSingle()
+
+  if (error) {
+    throw new Error(error.message)
+  }
+
+  return data !== null
+}
+
+function skippedDocument(document: DocumentRow) {
+  return {
+    document_id: document.id,
+    action: 'skipped',
+    reason: 'Document scan state changed before the update.',
   }
 }
 
@@ -111,16 +163,15 @@ async function submitToVirusTotal(document: DocumentRow) {
     throw new Error('VirusTotal did not return an analysis id.')
   }
 
-  await supabase
-    .from('documents')
-    .update({
-      scan_provider: 'virustotal',
-      scan_external_id: analysisId,
-      scan_attempts: document.scan_attempts + 1,
-      scan_note: 'Submitted to VirusTotal. Waiting for analysis result.',
-      last_scan_error: null,
-    })
-    .eq('id', document.id)
+  const updated = await updatePendingDocument(document, {
+    scan_provider: 'virustotal',
+    scan_external_id: analysisId,
+    scan_attempts: document.scan_attempts + 1,
+    scan_note: 'Submitted to VirusTotal. Waiting for analysis result.',
+    last_scan_error: null,
+  })
+
+  if (!updated) return skippedDocument(document)
 
   return {
     document_id: document.id,
@@ -152,14 +203,13 @@ async function pollVirusTotal(document: DocumentRow) {
   const stats = attributes?.stats ?? {}
 
   if (status !== 'completed') {
-    await supabase
-      .from('documents')
-      .update({
-        scan_attempts: document.scan_attempts + 1,
-        scan_note: 'VirusTotal analysis is still pending.',
-        last_scan_error: null,
-      })
-      .eq('id', document.id)
+    const updated = await updatePendingDocument(document, {
+      scan_attempts: document.scan_attempts + 1,
+      scan_note: 'VirusTotal analysis is still pending.',
+      last_scan_error: null,
+    })
+
+    if (!updated) return skippedDocument(document)
 
     return {
       document_id: document.id,
@@ -176,7 +226,7 @@ async function pollVirusTotal(document: DocumentRow) {
   const shouldQuarantine = malicious > 0 || suspicious > 0
 
   if (shouldQuarantine) {
-    await markDocument({
+    const applied = await markDocument({
       documentId: document.id,
       scanStatus: 'quarantined',
       scanProvider: 'virustotal',
@@ -186,6 +236,8 @@ async function pollVirusTotal(document: DocumentRow) {
       lastScanError: null,
     })
 
+    if (!applied) return skippedDocument(document)
+
     return {
       document_id: document.id,
       action: 'quarantined',
@@ -194,7 +246,7 @@ async function pollVirusTotal(document: DocumentRow) {
     }
   }
 
-  await markDocument({
+  const applied = await markDocument({
     documentId: document.id,
     scanStatus: 'clean',
     scanProvider: 'virustotal',
@@ -203,6 +255,8 @@ async function pollVirusTotal(document: DocumentRow) {
     scanNote: `Automatic scan completed. No malicious or suspicious detections. Confirmed timeouts: ${confirmedTimeout}.`,
     lastScanError: null,
   })
+
+  if (!applied) return skippedDocument(document)
 
   return {
     document_id: document.id,
@@ -223,14 +277,23 @@ async function processDocument(document: DocumentRow) {
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unknown scan error.'
 
-    await supabase
-      .from('documents')
-      .update({
+    try {
+      const updated = await updatePendingDocument(document, {
         scan_attempts: document.scan_attempts + 1,
         last_scan_error: message,
         scan_note: `Automatic scan error: ${message}`,
       })
-      .eq('id', document.id)
+
+      if (!updated) return skippedDocument(document)
+    } catch (writeError) {
+      console.error('Unable to record scanner failure', document.id, writeError)
+      return {
+        document_id: document.id,
+        action: 'error',
+        error: message,
+        metadata_update_failed: true,
+      }
+    }
 
     return {
       document_id: document.id,

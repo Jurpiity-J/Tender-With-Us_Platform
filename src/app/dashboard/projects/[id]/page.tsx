@@ -455,7 +455,7 @@ export default async function ProjectDetailPage({
                           />
 
                           <p className="mt-1 text-xs text-slate-500">
-                            Uploaded files are quarantined first. They become public only after admin approval.
+                            Files are optional (maximum 10 MB). Uploaded files are quarantined first. Only authorized users can access files marked clean. When the new submission workflow is enabled, a current attachment must be clean before sponsor verification.
                           </p>
                         </div>
 
