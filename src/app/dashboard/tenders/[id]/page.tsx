@@ -167,6 +167,12 @@ export default async function SponsorTenderDetailPage({
     .eq('tender_id', tender.id)
     .order('created_at', { ascending: false })
 
+  const atomicEvidenceEnabled = process.env.MILESTONE_EVIDENCE_V2_ENABLED === 'true'
+  // Keep legacy deployments compatible with databases that lack the new column.
+  const evidenceReferences = atomicEvidenceEnabled
+    ? await supabase.from('milestones').select('id, evidence_document_id').eq('tender_id', tender.id)
+    : null
+
   const documentsWithUrls = await Promise.all(
     (documents ?? []).map(async (document) => {
       if (document.scan_status !== 'clean') {
@@ -430,6 +436,25 @@ export default async function SponsorTenderDetailPage({
                   const milestoneDocuments =
                     documentsWithUrls.filter((document) => document.milestone_id === milestone.id) ?? []
 
+                  const reference = evidenceReferences?.data?.find(
+                    (row) => row.id === milestone.id
+                  )
+                  const currentDocument = milestoneDocuments.find(
+                    (document) => document.id === reference?.evidence_document_id
+                  )
+                  const hasUnlinkedCurrentDocument = milestoneDocuments.some(
+                    (document) => document.purpose === 'milestone_evidence' &&
+                      (!milestone.submitted_at ||
+                        new Date(document.created_at).getTime() >= new Date(milestone.submitted_at).getTime())
+                  )
+                  // This is an advisory UI gate; the database trigger is authoritative.
+                  const verificationBlocked = atomicEvidenceEnabled && (
+                    !!evidenceReferences?.error || !!documentsError || !reference ||
+                    (reference.evidence_document_id
+                      ? !currentDocument || currentDocument.scan_status !== 'clean' || !currentDocument.signedUrl
+                      : hasUnlinkedCurrentDocument)
+                  )
+
                   return (
                     <article
                       key={milestone.id}
@@ -542,9 +567,17 @@ export default async function SponsorTenderDetailPage({
                               placeholder="Optional verification note"
                             />
 
+                            {verificationBlocked && (
+                              <p className="mt-3 text-sm text-amber-900" role="status">
+                                Verification is unavailable until the current attachment is linked, clean and accessible.
+                                You may still reject unsuitable evidence.
+                              </p>
+                            )}
+
                             <button
                               type="submit"
-                              className="mt-4 rounded-xl bg-green-700 px-4 py-2 text-sm font-semibold text-white hover:bg-green-800"
+                              disabled={verificationBlocked}
+                              className="mt-4 rounded-xl bg-green-700 px-4 py-2 text-sm font-semibold text-white hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                               Verify milestone
                             </button>
@@ -626,6 +659,11 @@ export default async function SponsorTenderDetailPage({
 
                                   <p className="mt-1 text-sm text-slate-600">
                                     Status: {document.scan_status}
+                                    {atomicEvidenceEnabled && reference?.evidence_document_id === document.id
+                                      ? ' · Current submission'
+                                      : atomicEvidenceEnabled && reference
+                                        ? ' · Other attachment'
+                                        : ''}
                                   </p>
 
                                   <p className="mt-1 text-sm text-slate-600">
