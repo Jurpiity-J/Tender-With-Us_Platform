@@ -17,3 +17,7 @@ Orphan staged files require controlled Storage API cleanup, including grace peri
 ## Exact migration capture
 
 `supabase/migrations/20261201_atomic_evidence_staging.sql` reconstructs stored CRLF body line endings explicitly; independently matched both exported function definition checksums. Migration replay and CI remain unverified. Bucket settings remain a separate prerequisite. The migration stages both functions without client access or trigger activation.
+
+## 1 December 2026 — Demo evidence cutover activated
+
+Owner-reported rollback-only integrated cutover passed, including five preserved direct audit action pairs, V2 text submission, historical attachment preservation, blocked pending review, clean review and temporary pending payment restoration. Permanent verification matched all 21 fields: authenticated V2 enabled, legacy disabled, direct guard execution disabled, one active verification trigger, one linked clean document, zero authenticated document INSERT columns, obsolete audit event denied, all original record counts and storage object preserved. Vercel preview readiness owner confirmed, branch-specific feature flag must now be set true and redeployed. Browser tests, payment-time evidence revalidation, orphan cleanup, audit authenticity and coordinated concurrency remain outstanding. No production merge or payment release. Migration generalizes the demo-specific backfill and aborts on ambiguous/invalid current attachments; independent migration replay is still required.
