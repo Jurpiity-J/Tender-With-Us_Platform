@@ -136,3 +136,7 @@ Owner verified rollback-only composite reference tests and installed nullable ev
 ## 1 December 2026 — Atomic evidence staging and app preparation
 
 Owner verified V2 submission, forced failure and successful retry, and review gate tests. Both exact functions installed inactive (submission 9dc6a54c8308bcc30f0c0b66cf08431f, guard 218e447544e3f3f926d3bba322c120ba); no API execution, no active trigger or linked documents. Legacy paths unchanged; baseline retained. Draft app integration behind server-only MILESTONE_EVIDENCE_V2_ENABLED=false stages files before V2, avoids fallback and separate attachment audit, and shows advisory sponsor review gate. See [cutover plan](docs/ATOMIC_EVIDENCE_CUTOVER.md). Exact staged migration capture, CI, coordinated cutover and browser tests pending. No activation, deployment configuration change, payment release or production merge.
+
+## 1 December 2026 — Exact staged evidence migration captured
+
+Both exported definitions independently matched the reported MD5 after restoring PostgreSQL's LF header/footer and CRLF stored function body. Migration reconstructs those body line endings explicitly and checks both installed definitions, prerequisites and inactive ACLs. Not independently replayed. Cutover inspection found one unambiguous current clean legacy attachment; existing audit allowlist includes obsolete attachment event, authenticated document metadata INSERT remains 13 columns. No activation, payment release or production merge.
